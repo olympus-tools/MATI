@@ -1,0 +1,31 @@
+name: Test Coverage Pipeline
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  test-coverage:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup MATI Environment
+        uses: ./.github/workflow-actions/setup-mati
+        with:
+          python-version: '3.14'
+
+      - name: Run coverage tests
+        run: |
+          make test-coverage
+
+      - name: Cleanup MATI Environment
+        uses: ./.github/workflow-actions/cleanup-mati

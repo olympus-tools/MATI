@@ -1,13 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "mati"
+version = "0.1.0"
 description = "*.mat file interface"
 readme = "README.md"
 authors = [
   {name = "Andrä Carotta"},
   {name = "Jonas Bleich"},
 ]
-license = {file = "LICENSE"}
-requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.13.7,<3.15"
 keywords = ["mat"]
 classifiers = [
     # Intended Audience
@@ -21,10 +27,8 @@ classifiers = [
     # Programming Language
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3 :: Only",
-
-    # License
-    "License :: OSI Approved :: Apache Software License",
 
     # Operating System
     "Operating System :: POSIX :: Linux",
@@ -35,26 +39,25 @@ classifiers = [
 ]
 
 dependencies = [
-    "typeguard==4.4.4",
+    "h5py>=3.16.0",
+    "scipy>=1.17.1",
+    "typeguard>=4.4.4",
 ]
-dynamic = ["version"]
 
 [project.optional-dependencies]
 test = [
-    "pytest==8.4.1",
-    "pytest-cov==6.0.0",
+    "pytest>=8.4.1",
+    "pytest-cov>=6.0.0",
 ]
 dev = [
-    "ruff==0.12.11",
-    "gitpython==3.1.45",
-    "pip-licenses==5.0.0",
-    "pipdeptree==2.23.4",
+    "ruff>=0.15.8",
+    "pip-licenses>=5.5.1",
+    "pipdeptree>=2.34.0",
     "mati[test]",
 ]
-docs = []
-release = [
-    "mati[dev]",
-    "mati[docs]",
+
+debug = [
+    "debugpy>=1.8.20",
 ]
 
 [project.urls]
@@ -73,9 +76,6 @@ include = ["mati*"]
 [tool.setuptools.package-data]
 mati = ["py.typed"]
 
-[tool.setuptools_scm]
-write_to = "mati/core/version.py"
-
 [tool.pytest.ini_options]
 testpaths = ["test"]
 python_files = ["test_*.py"]
@@ -87,12 +87,9 @@ addopts = [
 # The maximum line length.
 line-length = 88
 # The target Python version.
-target-version = "py312"
+target-version = "py313"
 # Excluded files and directories.
 exclude = [
-    "ares/core/version.py",
-    "packages",
-    "submodules",
     ".venv",
 ]
 
@@ -109,3 +106,7 @@ reportAny = "none"
 reportExplicitAny = "none"
 venvPath = "."
 venv = ".venv"
+
+[tool.uv]
+python-preference = "system"
+python-downloads = "manual"
