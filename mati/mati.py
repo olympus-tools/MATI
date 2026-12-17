@@ -246,7 +246,8 @@ class MatInterface:
 
         # differentiate between struct-mode, plain-mode, timeseries
         if struct_list:
-            tmp_data.update([tmp_data.get(struct) for struct in struct_list])
+            for struct in struct_list:
+                tmp_data.update(tmp_data.get(struct, {}))
 
         # check for timessignal -> timeseries or plain-mode
         timestamps = tmp_data.get(_TIMESTAMP, None)
