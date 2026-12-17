@@ -8,31 +8,28 @@ For complete license texts, please visit the respective project URLs.
 
 This product contains dependencies with the following licenses:
 
-Apache Software License License:
-------------------------------------------------------------------------------
-  * mati 0.1.dev7+g08c181fbb.d19800101
-    URL: UNKNOWN
-
-
 Apache-2.0 License:
 ------------------------------------------------------------------------------
-  * coverage 7.13.5
+  * coverage 7.18.0
     URL: https://github.com/coveragepy/coveragepy
 
 
 Apache-2.0 OR BSD-2-Clause License:
 ------------------------------------------------------------------------------
-  * packaging 26.0
+  * packaging 26.4
     URL: https://github.com/pypa/packaging
 
 
 BSD License License:
 ------------------------------------------------------------------------------
-  * Pygments 2.19.2
-    URL: https://pygments.org
-
-  * scipy 1.17.1
+  * scipy 1.18.1
     URL: https://scipy.org/
+
+
+BSD-2-Clause License:
+------------------------------------------------------------------------------
+  * Pygments 2.21.0
+    URL: https://pygments.org
 
 
 BSD-3-Clause License:
@@ -43,42 +40,78 @@ BSD-3-Clause License:
 
 BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 License:
 ------------------------------------------------------------------------------
-  * numpy 2.4.3
+  * numpy 2.5.5
     URL: https://numpy.org
 
 
 MIT License:
 ------------------------------------------------------------------------------
-  * iniconfig 2.3.0
+  * iniconfig 2.3.1
     URL: https://github.com/pytest-dev/iniconfig
 
-  * pipdeptree 2.34.0
+  * installer 1.1.0
+    URL: UNKNOWN
+
+  * nab 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-candidates 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-index 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-markersets 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-project 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-provider 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * nab-resolver 0.0.34
+    URL: https://github.com/notatallshaw/nab
+
+  * pipdeptree 4.2.23
     URL: https://github.com/tox-dev/pipdeptree
 
-  * ruff 0.15.8
+  * pyproject_hooks 1.3.3
+    URL: https://github.com/pypa/pyproject-hooks
+
+  * pytest 9.2.0
+    URL: https://docs.pytest.org/en/latest/
+
+  * pytest-cov 7.1.0
+    URL: https://pytest-cov.readthedocs.io/en/latest/changelog.html
+
+  * ruff 0.17.7
     URL: https://docs.astral.sh/ruff
 
-  * typeguard 4.5.1
-    URL: UNKNOWN
+  * tomli 2.5.0
+    URL: https://github.com/hukkin/tomli
+
+  * truststore 0.10.5
+    URL: https://github.com/sethmlarson/truststore
+
+  * typeguard 4.7.0
+    URL: https://typeguard.readthedocs.io/en/latest/
+
+  * urllib3 2.8.1
+    URL: https://github.com/urllib3/urllib3/blob/main/CHANGES.rst
 
 
 MIT License License:
 ------------------------------------------------------------------------------
-  * debugpy 1.8.20
+  * debugpy 1.8.22
     URL: https://aka.ms/debugpy
 
-  * pluggy 1.6.0
-    URL: UNKNOWN
-
-  * pytest 8.4.1
-    URL: https://docs.pytest.org/en/latest/
-
-  * pytest-cov 6.0.0
-    URL: https://github.com/pytest-dev/pytest-cov
+  * pluggy 1.7.0
+    URL: https://github.com/pytest-dev/pluggy
 
 
 PSF-2.0 License:
 ------------------------------------------------------------------------------
-  * typing_extensions 4.15.0
+  * typing_extensions 4.16.0
     URL: https://github.com/python/typing_extensions
 

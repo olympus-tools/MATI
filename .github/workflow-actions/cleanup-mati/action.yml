@@ -1,4 +1,4 @@
-name: 'Cleanup Environment'
+name: 'Cleanup MATI Environment'
 description: 'Clean up build artifacts and temporary files'
 runs:
   using: "composite"

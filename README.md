@@ -4,13 +4,77 @@ This package provides a standalone interface for reading and writing MATLAB MAT-
 The default `write` function specifically targets v7.3 files. 
 It is designed for easy usage with minimal dependencies.
 
+## Installation
+
+MATI is distributed as a source package. The recommended way to use MATI is within a Python virtual environment.
+
+### Prerequisites
+
+Before setting up MATI, ensure your system meets the following requirements:
+
+*   **Operating System**: Linux, Windows
+*   **Python**: Version equal to 3.13.7 or higher and lower than 3.15
+*   **Build Tools**: `make` (only required for **Option A: Automated Setup**)
+*   **uv**: `uv` package manager alternative to pip, further information see [here](https://docs.astral.sh/uv/)
+*   **Repository**: Clone MATI:
+    ```bash
+    git clone https://github.com/olympus-tools/MATI.git mati
+    cd mati
+    ```
+
+### Installation in Virtual Environment (Recommended)
+
+Using a virtual environment is recommended to avoid conflicts with system packages. You can set this up automatically or manually.
+
+Choose one of the following setup options from the repository root:
+
+#### Option A: Via Makefile
+
+```bash
+make setup-venv
+```
+
+#### Option B: Via uv
+
+```bash
+uv sync --all-extras
+```
+
+#### Option C: Via Python
+
+Create and activate a virtual environment:
+
+```bash
+# Create
+python -m venv .venv
+
+# Activate on Linux/macOS
+source .venv/bin/activate
+
+# Activate in Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+
+# Activate in Windows Command Prompt
+.\.venv\Scripts\activate.bat
+```
+
+Then install MATI and its development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
 ## Usage
+
+The command depends on how you set up the environment. If you used the Makefile or
+`uv`, run Python with `uv run` (for example, `uv run python your_script.py`). If you
+created and activated the virtual environment manually, run `python` directly.
 
 To use this interface, you can import the `MatInterface` class and call its static methods.
 
 ```python
 from pathlib import Path
-from mat_interface.mat_interface import MatInterface
+from mati.mati import MatInterface
 import numpy as np
 
 # Example: Writing a MAT file
@@ -130,3 +194,24 @@ MatInterface.get(file_path: Path, label_filter: list[str] | None = None, struct_
     *   `'timestamps'` (np.ndarray | None): A 1-D NumPy array of timestamps, or `None` if not found.
     *   `'value'` (np.ndarray): A NumPy array containing the signal's values.
 *   **Note:** This method does not support MATLAB MCOS `timeseries` objects due to their opaque serialization. It also skips internal HDF5 groups like `#refs#` and `#subsystem#`.
+
+
+## License
+
+This project is licensed under the Apache License 2.0 — see the [LICENSE](https://github.com/olympus-tools/MATI/blob/master/LICENSE) file for details.
+
+### Third-Party Dependencies
+
+This project includes or depends on third-party software components. All dependencies and their respective licenses are documented in the [NOTICE](https://github.com/olympus-tools/MATI/blob/master/NOTICE) file in accordance with Apache License 2.0 requirements.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

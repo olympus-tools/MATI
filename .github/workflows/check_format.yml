@@ -10,7 +10,7 @@ on:
 
 jobs:
   check-format:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -18,12 +18,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Environment
-        uses: ./.github/workflow-actions/setup
+      - name: Setup MATI Environment
+        uses: ./.github/workflow-actions/setup-mati
+        with:
+          python-version: '3.14'
 
       - name: Run ruff for format checking
         run: |
           make format-check
 
-      - name: Cleanup Environment
-        uses: ./.github/workflow-actions/cleanup
+      - name: Cleanup MATI Environment
+        uses: ./.github/workflow-actions/cleanup-mati
