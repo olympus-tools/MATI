@@ -195,6 +195,15 @@ MatInterface.get(file_path: Path, label_filter: list[str] | None = None, struct_
     *   `'value'` (np.ndarray): A NumPy array containing the signal's values.
 *   **Note:** This method does not support MATLAB MCOS `timeseries` objects due to their opaque serialization. It also skips internal HDF5 groups like `#refs#` and `#subsystem#`.
 
+## Get in touch with us
+
+- [Support Request](https://github.com/olympus-tools/MATI/issues/new?template=support_request.md)
+- [Bug Report](https://github.com/olympus-tools/MATI/issues/new?template=bug_report.md)
+- [Feature Request](https://github.com/olympus-tools/MATI/issues/new?template=feature_request.md)
+
+## Contribution to the MATI project
+
+We are committed to a welcoming and inclusive community. To contribute to the MATI project, please see the [CONTRIBUTING.md](https://github.com/olympus-tools/MATI/blob/master/CONTRIBUTING.md) file for details.
 
 ## License
 
