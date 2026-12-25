@@ -108,7 +108,9 @@ class MatInterface:
 
         Assumptions:
         Considering the ''flat'' signal structure the assumption that the shared timevector is called
+
             - timestamps
+
         is made.
 
         Args:

@@ -7,6 +7,7 @@
 #   - make format-check
 #   - make thirdpartycheck
 #   - make release-licenses
+#   - make docs
 #   - make clean
 
 UPGRADE ?= true
@@ -60,6 +61,12 @@ release-licenses: thirdpartycheck
 		--format=plain-vertical \
 		--output-file THIRD_PARTY_LICENSES.txt
 	@echo "Created dist/THIRD_PARTY_LICENSES.txt."
+
+.PHONY: docs
+docs: setup-venv
+	uv run sphinx-build -M html docs/sphinx docs/sphinx/_build
+	@echo ""
+	@echo "Open docs/sphinx/_build/html/index.html in your browser."
 
 .PHONY: clean
 clean:
