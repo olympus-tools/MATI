@@ -2,9 +2,8 @@
 examples/output/*
 dist/*
 logs/*
-dist/*
 build/*
-docs/_build/*
+docs/sphinx/_build/*
 
 # python
 **/.venv/*
@@ -21,7 +20,21 @@ docs/_build/*
 .coverage
 .coverage.*
 htmlcov/
+cov_annotate/
+
+# datasource
+*.mf4
+*.mat
+*.parquet
+
+# compilation artefacts
+**/*.so
 
 # others
+*.log
+*.spec
 
 # exceptions
+!examples/*.mf4
+!examples/*.mat
+!examples/*.parquet

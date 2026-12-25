@@ -21,4 +21,5 @@
     }
   },
   "ruff.nativeServer": "on",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
 }

@@ -178,6 +178,40 @@ def save_to_file(content: str, filepath: Path) -> None:
 
 
 @typechecked
+def normalize_license_name(package_name: str, license_name: str) -> str:
+    """Normalize multi-line license metadata reported by pip-licenses.
+
+    Some packages (for example scipy 1.18) include their full license text in
+    the legacy ``License`` metadata field. Newer pip-licenses releases append
+    that text to the classifier, which breaks license grouping and compliance
+    checks. Prefer a concise SPDX expression or classifier when available.
+    """
+    if "\n" not in license_name and "; " not in license_name:
+        return license_name
+
+    try:
+        metadata = importlib.metadata.metadata(package_name)
+    except importlib.metadata.PackageNotFoundError:
+        return license_name.splitlines()[0].split("; ")[0].strip()
+
+    license_expression = metadata.get("License-Expression")
+    if license_expression:
+        return license_expression
+
+    license_classifiers = sorted(
+        {
+            classifier.split(" :: ")[-1]
+            for classifier in metadata.get_all("Classifier") or []
+            if classifier.startswith("License ::")
+        }
+    )
+    if license_classifiers:
+        return "; ".join(license_classifiers)
+
+    return license_name.splitlines()[0].split("; ")[0].strip()
+
+
+@typechecked
 def get_parsed_license_info() -> list[dict[str, str]]:
     """Retrieve and enrich license information.
 
@@ -204,6 +238,9 @@ def get_parsed_license_info() -> list[dict[str, str]]:
                             pkg["License"] = new_license
                     except importlib.metadata.PackageNotFoundError:
                         pass
+            pkg["License"] = normalize_license_name(
+                pkg.get("Name", ""), pkg.get("License", "UNKNOWN")
+            )
         return packages
     except json.JSONDecodeError:
         return []
@@ -288,7 +325,7 @@ def generate_notice_file() -> str:
         return ""
 
     # Filter out the MATI package itself
-    packages = [pkg for pkg in packages if pkg.get("Name", "").lower() != "dcmi"]
+    packages = [pkg for pkg in packages if pkg.get("Name", "").lower() != "mati"]
 
     notice_content = [
         "MATI (*.mat file interface)",
