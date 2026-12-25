@@ -360,7 +360,7 @@ class MatInterface:
         date_str = datetime.datetime.now().strftime("%a %b %d %H:%M:%S %Y")
         # byte: 0-115 | text | human readable
         header = (
-            f"MATLAB 7.3 MAT-file, Platform: Python/ARES, Created on: {date_str}".ljust(
+            f"MATLAB 7.3 MAT-file, Platform: Python/MATI, Created on: {date_str}".ljust(
                 116
             )
         )
