@@ -14,16 +14,6 @@ LOCKED ?= false
 REINSTALL_PACKAGE ?=
 LICENSE_ENV := .venv-licenses
 
-# Platform detection for virtual environment binary path
-ifeq ($(OS),Windows_NT)
-	PLATFORM := windows
-	PATHSEP := ;
-else
-	PLATFORM := unix
-	PATHSEP := :
-endif
-
-# Main setup-venv target - uses POSIX shell commands (works with Git Bash on Windows)
 .PHONY: setup-venv
 setup-venv:
 	echo "Syncing project dependencies:"
@@ -41,7 +31,7 @@ test-requirements: setup-venv
 
 .PHONY: test-coverage
 test-coverage: setup-venv
-	NUMBA_DISABLE_JIT=1 uv run pytest --cov --cov-report=html --cov-report=term-missing
+	uv run pytest --cov --cov-report=html --cov-report=term-missing
 
 .PHONY: format
 format: setup-venv
@@ -73,10 +63,4 @@ release-licenses: thirdpartycheck
 
 .PHONY: clean
 clean:
-	echo "Cleaning project..."; \
-	rm -rf logs build dist examples/output docs/sphinx/_build cov_annotate htmlcov; \
-	rm -rf *.egg-info; \
-	find . -type f \( -name "*.pyc" -o -name "*.spec" \) -delete; \
-	find . -type d \( -name "__pycache__" -o -name "log" -o -name ".pytest_cache" -o -name ".ruff_cache" \) -prune -exec rm -rf {} +; \
-	rm -f .coverage .coverage.*; \
-	echo "Project cleaned successfully in mode light.";
+	uv run python scripts/clean.py

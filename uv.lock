@@ -161,13 +161,13 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "debugpy", marker = "extra == 'debug'", specifier = ">=1.8.20" },
+    { name = "debugpy", marker = "extra == 'debug'", specifier = ">=1.8.22" },
     { name = "h5py", specifier = ">=3.16.0" },
     { name = "mati", extras = ["test"], marker = "extra == 'dev'" },
     { name = "pip-licenses", marker = "extra == 'dev'", specifier = ">=5.5.5" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=8.4.1" },
-    { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=6.0.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15.8" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=9.2.0" },
+    { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=7.1.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.6" },
     { name = "scipy", specifier = ">=1.17.1" },
     { name = "typeguard", specifier = ">=4.4.4" },
 ]
