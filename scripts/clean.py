@@ -34,13 +34,10 @@ limitations under the License:
 import shutil
 from pathlib import Path
 
-from typeguard import typechecked
-
 # Installed packages must stay intact, only project files are cleaned.
 VENV_DIRECTORIES = {".venv", ".venv-licenses"}
 
 
-@typechecked
 def remove_path(path: Path) -> bool:
     """Remove a file, directory, or symbolic link if it exists.
 
@@ -59,7 +56,6 @@ def remove_path(path: Path) -> bool:
     return True
 
 
-@typechecked
 def remove_matching(root: Path, pattern: str) -> int:
     """Remove files and directories below root, except in virtual environments.
 
@@ -78,7 +74,6 @@ def remove_matching(root: Path, pattern: str) -> int:
     return sum(remove_path(path) for path in paths)
 
 
-@typechecked
 def clean_generated_files(root: Path) -> int:
     """Remove generated project files.
 
@@ -109,7 +104,6 @@ def clean_generated_files(root: Path) -> int:
     return removed
 
 
-@typechecked
 def main() -> int:
     """Remove generated project files.
 

@@ -40,8 +40,8 @@ classifiers = [
 
 dependencies = [
     "h5py>=3.16.0",
+    "numpy>=2.5.5",
     "scipy>=1.17.1",
-    "typeguard>=4.4.4",
 ]
 
 [project.optional-dependencies]
@@ -91,9 +91,6 @@ mati = ["py.typed"]
 [tool.pytest.ini_options]
 testpaths = ["test"]
 python_files = ["test_*.py"]
-addopts = [
-    "--ignore=test/examples",
-]
 
 [tool.ruff]
 # The maximum line length.
