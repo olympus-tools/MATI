@@ -51,7 +51,8 @@ test = [
 ]
 dev = [
     "ruff>=0.17.6",
-    "pip-licenses>=5.5.5",
+    "build>=1.6.1",
+    "twine>=7.0.0",
     "mati[test]",
 ]
 docs = [
@@ -60,6 +61,11 @@ docs = [
     "myst-parser>=5.2.0",
     "sphinx-autodoc-typehints>=3.17.6",
     "sphinxcontrib-mermaid>=2.1.1",
+]
+release = [
+    "mati[dev]",
+    "mati[docs]",
+    "pip-licenses>=5.5.5",
 ]
 
 debug = [

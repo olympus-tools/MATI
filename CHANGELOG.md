@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Interface for reading and writing MAT-files (v7.3 and v7.0 or lower).
 - Sphinx documentation.
+- Release process with a release archive.
 
 ### Changed
 
