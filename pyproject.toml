@@ -12,7 +12,7 @@ authors = [
   {name = "Jonas Bleich"},
 ]
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE"]
 requires-python = ">=3.13.7,<3.15"
 keywords = ["mat"]
 classifiers = [
@@ -51,8 +51,7 @@ test = [
 ]
 dev = [
     "ruff>=0.15.8",
-    "pip-licenses>=5.5.1",
-    "pipdeptree>=2.34.0",
+    "pip-licenses>=5.5.5",
     "mati[test]",
 ]
 
@@ -110,3 +109,13 @@ venv = ".venv"
 [tool.uv]
 python-preference = "system"
 python-downloads = "manual"
+
+[tool.pip-licenses]
+# License policy for `make thirdpartycheck`, applied to runtime dependencies.
+from = "mixed"
+partial-match = true
+allow-only = "MIT;BSD;Apache-2.0;ISC;PSF;0BSD;Zlib;CC0-1.0;Unlicense"
+fail-on = "GPL;GNU;AGPL;SSPL"
+# "mati" is this project. scipy is a reviewed exception: it is BSD-3-Clause but
+# its wheels bundle GPL-with-runtime-exception libraries.
+ignore-packages = ["mati", "scipy"]

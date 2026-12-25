@@ -6,11 +6,13 @@
 #   - make format
 #   - make format-check
 #   - make thirdpartycheck
+#   - make release-licenses
 #   - make clean
 
 UPGRADE ?= true
 LOCKED ?= false
 REINSTALL_PACKAGE ?=
+LICENSE_ENV := .venv-licenses
 
 # Platform detection for virtual environment binary path
 ifeq ($(OS),Windows_NT)
@@ -54,9 +56,20 @@ thirdpartycheck: UPGRADE=false
 thirdpartycheck: LOCKED=true
 thirdpartycheck: setup-venv
 	@echo ""
-	@echo "Running third-party dependency analysis..."
-	uv run scripts/analyze_dependencies.py --format json --generate-notice --check-compatibility
-	@echo "Third-party dependency check complete."
+	@echo "Checking licenses of runtime dependencies..."
+	@UV_PROJECT_ENVIRONMENT=$(LICENSE_ENV) uv sync --locked --no-dev --quiet
+	@uv run --locked --no-sync pip-licenses --python $(LICENSE_ENV)/bin/python --format=plain
+	@echo "Third-party license check complete."
+
+.PHONY: release-licenses
+release-licenses: thirdpartycheck
+	@mkdir -p dist
+	@cd dist && uv run --project .. --locked --no-sync pip-licenses \
+		--python ../$(LICENSE_ENV)/bin/python --ignore-packages mati \
+		--with-license-files --with-notice-files --no-license-path \
+		--format=plain-vertical \
+		--output-file THIRD_PARTY_LICENSES.txt
+	@echo "Created dist/THIRD_PARTY_LICENSES.txt."
 
 .PHONY: clean
 clean:
