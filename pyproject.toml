@@ -12,7 +12,7 @@ authors = [
   {name = "Jonas Bleich"},
 ]
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE"]
 requires-python = ">=3.13.7,<3.15"
 keywords = ["mat"]
 classifiers = [
@@ -40,24 +40,36 @@ classifiers = [
 
 dependencies = [
     "h5py>=3.16.0",
+    "numpy>=2.5.5",
     "scipy>=1.17.1",
-    "typeguard>=4.4.4",
 ]
 
 [project.optional-dependencies]
 test = [
-    "pytest>=8.4.1",
-    "pytest-cov>=6.0.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
 dev = [
-    "ruff>=0.15.8",
-    "pip-licenses>=5.5.1",
-    "pipdeptree>=2.34.0",
+    "ruff>=0.17.6",
+    "build>=1.6.1",
+    "twine>=7.0.0",
     "mati[test]",
+]
+docs = [
+    "sphinx>=9.2.0",
+    "furo>=2025.12.19",
+    "myst-parser>=5.2.0",
+    "sphinx-autodoc-typehints>=3.17.6",
+    "sphinxcontrib-mermaid>=2.1.1",
+]
+release = [
+    "mati[dev]",
+    "mati[docs]",
+    "pip-licenses>=5.5.5",
 ]
 
 debug = [
-    "debugpy>=1.8.20",
+    "debugpy>=1.8.22",
 ]
 
 [project.urls]
@@ -79,9 +91,6 @@ mati = ["py.typed"]
 [tool.pytest.ini_options]
 testpaths = ["test"]
 python_files = ["test_*.py"]
-addopts = [
-    "--ignore=test/examples",
-]
 
 [tool.ruff]
 # The maximum line length.
@@ -110,3 +119,13 @@ venv = ".venv"
 [tool.uv]
 python-preference = "system"
 python-downloads = "manual"
+
+[tool.pip-licenses]
+# License policy for `make thirdpartycheck`, applied to runtime dependencies.
+from = "mixed"
+partial-match = true
+allow-only = "MIT;BSD;Apache-2.0;ISC;PSF;0BSD;Zlib;CC0-1.0;Unlicense"
+fail-on = "GPL;GNU;AGPL;SSPL"
+# "mati" is this project. scipy is a reviewed exception: it is BSD-3-Clause but
+# its wheels bundle GPL-with-runtime-exception libraries.
+ignore-packages = ["mati", "scipy"]

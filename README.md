@@ -130,7 +130,7 @@ Signals are stored as datasets at the same level, sharing a common timestamp vec
 / (root or struct_group)
 ├── signal_1    (dataset: N-D values)
 ├── signal_2    (dataset: N-D values)
-└── timestamps  (dataset: 1-D shared timestamps, can also be named 'time')
+└── timestamps  (dataset: 1-D shared timestamps, must be named 'timestamps')
 ```
 
 ### 3. Nested Struct Layout (via `struct_list`)
@@ -164,10 +164,10 @@ Each signal within the struct is its own group containing its specific time vect
 ## API Documentation
 
 ```python 
-MatInterface.write(output_path: Path, signals: list[dict[str, str | np.typing.NDArray[np.generic]]]) -> None
+MatInterface.write(output_path: Path, signals: list[dict[str, str | np.typing.NDArray[np.generic]]], format: Literal["v7.3", "v7"] = "v7.3") -> None
 ```
 
-*   **Description:** Writes a list of signals to a MAT 7.3 file (HDF5). Each signal is stored as a top-level HDF5 group containing 'Time', 'Data', and 'Events' members ('Events' can be ignored, just for MATLAB compatibility). 
+*   **Description:** Writes a list of signals to a MAT 7.3 file (HDF5) or, with `format="v7"`, to a MAT 7.0 file via `scipy.io.savemat`. In a MAT 7.3 file, each signal is stored as a top-level HDF5 group containing 'Time', 'Data', and 'Events' members ('Events' can be ignored, just for MATLAB compatibility). 
 Additional the group carries `MATLAB_class = "timeseries"` and `MATLAB_fields` attributes for MATLAB compatibility.
 *   **Arguments:**
     *   `output_path` (Path): The path to the output MAT file.
@@ -175,6 +175,7 @@ Additional the group carries `MATLAB_class = "timeseries"` and `MATLAB_fields` a
         *   `'label'` (str): The name of the signal.
         *   `'timestamps'` (np.ndarray): A 1-D NumPy array of timestamps (float).
         *   `'value'` (np.ndarray): A 1-D, 2-D, or 3-D NumPy array representing the signal's values. The dtype will be mapped to a corresponding MATLAB numerical type.
+    *   `format` (Literal["v7.3", "v7"], optional): The MAT-file version to write. Defaults to `"v7.3"`.
 *   **Note:** This method adds MATLAB-specific headers and attributes for compatibility. MATLAB's `load()` will recognize the structure, but true MATLAB `timeseries` objects require MATLAB's MCOS serialization, which cannot be produced from Python.
 
 ```python
@@ -183,7 +184,7 @@ MatInterface.get(file_path: Path, label_filter: list[str] | None = None, struct_
 
 *   **Description:** Reads signals from a MAT 7.3 or lower file. It intelligently determines the MAT-file version and uses either `h5py` for v7.3 (HDF5) files or `scipy.io.loadmat` for older versions. It supports 2 different data layouts:
     *   **Timeseries struct layout:** Each signal is a group containing 'Time' and 'Data' sub-datasets.
-    *   **Flat signal arrays:** Signals are top-level datasets, with timestamps assumed to be in a separate dataset named 'timestamps' or 'time'.
+    *   **Flat signal arrays:** Signals are top-level datasets, with timestamps assumed to be in a separate dataset named 'timestamps'.
     It can optionally filter signals by `label_filter` or by reading from specific `struct_list` groups within the MAT file.
 *   **Arguments:**
     *   `file_path` (Path): The path to the MAT file to read.
@@ -195,6 +196,15 @@ MatInterface.get(file_path: Path, label_filter: list[str] | None = None, struct_
     *   `'value'` (np.ndarray): A NumPy array containing the signal's values.
 *   **Note:** This method does not support MATLAB MCOS `timeseries` objects due to their opaque serialization. It also skips internal HDF5 groups like `#refs#` and `#subsystem#`.
 
+## Get in touch with us
+
+- [Support Request](https://github.com/olympus-tools/MATI/issues/new?template=support_request.md)
+- [Bug Report](https://github.com/olympus-tools/MATI/issues/new?template=bug_report.md)
+- [Feature Request](https://github.com/olympus-tools/MATI/issues/new?template=feature_request.md)
+
+## Contribution to the MATI project
+
+We are committed to a welcoming and inclusive community. To contribute to the MATI project, please see the [CONTRIBUTING.md](https://github.com/olympus-tools/MATI/blob/master/CONTRIBUTING.md) file for details.
 
 ## License
 
@@ -202,7 +212,7 @@ This project is licensed under the Apache License 2.0 — see the [LICENSE](http
 
 ### Third-Party Dependencies
 
-This project includes or depends on third-party software components. All dependencies and their respective licenses are documented in the [NOTICE](https://github.com/olympus-tools/MATI/blob/master/NOTICE) file in accordance with Apache License 2.0 requirements.
+This project includes or depends on third-party software components. The licenses of all runtime dependencies are listed in `THIRD_PARTY_LICENSES.txt`, which is part of every release archive.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

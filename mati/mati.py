@@ -13,10 +13,8 @@ ________________________________________________________________________
 |                     MATI (*.mat file interface) (c)                  |
 |______________________________________________________________________|
 
-Copyright 2025 olympus-tools contributors. Dependencies and licenses
-are listed in the NOTICE file:
-
-    https://github.com/olympus-tools/MATI/blob/master/NOTICE
+Copyright 2026 olympus-tools contributors. Third-party licenses are
+listed in THIRD_PARTY_LICENSES.txt, shipped with every release archive.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -110,7 +108,9 @@ class MatInterface:
 
         Assumptions:
         Considering the ''flat'' signal structure the assumption that the shared timevector is called
+
             - timestamps
+
         is made.
 
         Args:
@@ -360,7 +360,7 @@ class MatInterface:
         date_str = datetime.datetime.now().strftime("%a %b %d %H:%M:%S %Y")
         # byte: 0-115 | text | human readable
         header = (
-            f"MATLAB 7.3 MAT-file, Platform: Python/ARES, Created on: {date_str}".ljust(
+            f"MATLAB 7.3 MAT-file, Platform: Python/MATI, Created on: {date_str}".ljust(
                 116
             )
         )
